@@ -1,0 +1,500 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f5f4;
+    color: #2f3e39;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* HEADER */
+.header {
+    background: white;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.nav {
+    display: flex;
+    gap: 30px;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #2f3e39;
+}
+
+.phone {
+    background: #2f5d50;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 20px;
+    text-decoration: none;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.hero h1 {
+    font-size: 36px;
+}
+
+.hero span {
+    color: #b7ff5a;
+}
+
+.hero p {
+    margin-top: 15px;
+    max-width: 600px;
+    margin-inline: auto;
+}
+
+.buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+button {
+    padding: 12px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    border: none;
+}
+
+.btn-outline {
+    background: white;
+    border: 1px solid #ccc;
+}
+
+.btn-main {
+    background: #b7ff5a;
+    font-weight: bold;
+}
+
+/* ========== ОНОВЛЕНІ СТИЛІ ДЛЯ КАРТОК З ФОТО ========== */
+.features {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.card {
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    min-height: 200px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* ПОКРАЩЕНЕ ФОТО - БЕЗ ОБРІЗАННЯ */
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #f0f2f1;
+    display: block;
+}
+
+/* Для карток з текстом, щоб фото не розтягувалось */
+.card:has(.card-text) img {
+    object-fit: cover;
+    height: 100%;
+}
+
+/* РІЗНІ РОЗМІРИ КАРТОК */
+.tall {
+    grid-row: span 2;
+    min-height: 420px;
+}
+
+.wide {
+    grid-column: span 2;
+}
+
+/* ТЕКСТ НА КАРТКАХ */
+.card-text {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    color: white;
+    padding: 20px 15px 15px;
+    font-weight: bold;
+}
+
+.card-text h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.card-text p {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+/* ========== СТИЛІ ДЛЯ СТОРІНКИ РОЗКЛАДУ ========== */
+.schedule {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.schedule h1 {
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #2f3e39;
+}
+
+.movies {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.movie-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.movie-card:hover {
+    transform: translateY(-5px);
+}
+
+.movie-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.movie-card h3 {
+    font-size: 22px;
+    margin: 15px 15px 10px;
+    color: #2f3e39;
+}
+
+.movie-card p {
+    font-size: 14px;
+    margin: 0 15px 15px;
+    line-height: 1.4;
+    color: #5a6e67;
+}
+
+.times {
+    margin: 0 15px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-top: 1px solid #e0e8e4;
+    padding-top: 15px;
+}
+
+.times span {
+    background: #f0f3f2;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #2f5d50;
+}
+
+/* ========== СТИЛІ ДЛЯ СТОРІНКИ "ПРО НАС" ========== */
+.about {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.about-top {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.about-top h2 {
+    font-size: 28px;
+}
+
+.about-top span {
+    color: #b7ff5a;
+}
+
+.about-top p {
+    max-width: 400px;
+    font-size: 14px;
+}
+
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.about-image {
+    flex: 1;
+    border: 2px solid #2f5d50;
+    border-radius: 80px;
+    padding: 10px;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 70px;
+    display: block;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text p {
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.about-text button {
+    margin-top: 10px;
+}
+
+/* BURGER MENU */
+.burger {
+    display: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* ========== МОБІЛЬНА ВЕРСІЯ ========== */
+@media (max-width: 768px) {
+    .burger {
+        display: block;
+    }
+
+    .nav {
+        display: none;
+        flex-direction: column;
+        margin-top: 10px;
+        gap: 15px;
+        width: 100%;
+    }
+
+    .nav.active {
+        display: flex;
+    }
+
+    .header-inner {
+        flex-wrap: wrap;
+    }
+
+    .phone {
+        display: none;
+    }
+
+    /* ГОЛОВНА СТОРІНКА - МОБІЛЬНА АДАПТАЦІЯ ФОТО */
+    .features {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .tall, .wide {
+        grid-column: auto;
+        grid-row: auto;
+        min-height: auto;
+    }
+
+    .card {
+        min-height: 280px;
+    }
+
+    .card img {
+        object-fit: cover;
+        height: 280px;
+    }
+
+    .card:has(.card-text) img {
+        height: 280px;
+    }
+
+    .card-text h3 {
+        font-size: 20px;
+    }
+
+    .card-text p {
+        font-size: 14px;
+    }
+
+    /* РОЗКЛАД - МОБІЛЬНА ВЕРСІЯ */
+    .schedule {
+        padding: 20px 15px;
+    }
+
+    .schedule h1 {
+        font-size: 28px;
+        margin-bottom: 25px;
+    }
+
+    .movies {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .movie-card img {
+        height: 220px;
+    }
+
+    .movie-card h3 {
+        font-size: 20px;
+    }
+
+    .movie-card p {
+        font-size: 13px;
+    }
+
+    /* ПРО НАС - МОБІЛЬНА ВЕРСІЯ */
+    .about-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .about-top h2 {
+        font-size: 24px;
+    }
+
+    .about-content {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .about-image {
+        border-radius: 40px;
+    }
+
+    .about-image img {
+        border-radius: 30px;
+    }
+}
+
+/* ПЛАНШЕТИ */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .wide {
+        grid-column: span 2;
+    }
+    
+    .movies {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Альтернативний варіант - якщо хочете фото на весь екран картки */
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+/* ===== MOBILE FIRST - КАРТКИ ЯК У ПРОТОТИПІ ===== */
+
+.movies {
+display: grid;
+grid-template-columns: 1fr;
+gap: 16px;
+}
+
+.movie-card {
+background: white;
+border-radius: 20px;
+padding: 12px;
+box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+transition: transform 0.2s ease;
+}
+
+.movie-card:active {
+transform: scale(0.98);
+}
+
+/* ФОТО */
+.movie-card img {
+width: 100%;
+height: 180px;
+object-fit: cover;
+border-radius: 16px;
+margin-bottom: 8px;
+}
+
+/* ЗАГОЛОВОК */
+.movie-card h3 {
+font-size: 18px;
+margin: 8px 4px;
+}
+
+/* ОПИС */
+.movie-card p {
+font-size: 13px;
+margin: 0 4px 12px;
+color: #6b7f78;
+}
+
+/* ЧАС */
+.times {
+display: flex;
+flex-wrap: wrap;
+gap: 6px;
+border-top: 1px solid #e5ece9;
+padding-top: 10px;
+}
+
+/* КНОПКИ ЧАСУ */
+.times span {
+background: #e8f5e9;
+padding: 6px 10px;
+border-radius: 14px;
+font-size: 12px;
+color: #2f5d50;
+}
